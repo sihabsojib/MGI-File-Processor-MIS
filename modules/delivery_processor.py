@@ -20,11 +20,11 @@ from .validation import (
 
 DELIVERY_REQUIRED = [
     "Billing Date", "Customer Code", "Customer Name", "Division", "Material",
-    "Material Description", "Billed Quantity", "Item Value",
+    "Material Description", "Invoiced Quantity", "Item Value",
 ]
 GROUP_KEYS = ["Billing Date", "Customer Code", "Customer Name", "Division",
               "Material", "Material Description"]
-QTY_OUT = "Billed Quantity"
+QTY_OUT = "Invoiced Quantity"
 VAL_OUT = "Item Value"
 OUTPUT_COLUMNS = GROUP_KEYS + [QTY_OUT, VAL_OUT]
 SORT_BY = ["Billing Date", "Customer Code", "Material",
@@ -41,7 +41,7 @@ def process_delivery(raw: pd.DataFrame) -> ProcessingResult:
 
     # ---- parse ---------------------------------------------------------- #
     dates, d_blank, d_invalid, date_notes = parse_dates(src["Billing Date"])
-    qty, q_blank, q_inv = parse_numeric(src["Billed Quantity"])
+    qty, q_blank, q_inv = parse_numeric(src["Invoiced Quantity"])
     val, v_blank, v_inv = parse_numeric(src["Item Value"])
     infos.extend(date_notes)
 
@@ -51,8 +51,8 @@ def process_delivery(raw: pd.DataFrame) -> ProcessingResult:
 
     _flag(d_blank, "Billing Date", "Missing date")
     _flag(d_invalid, "Billing Date", "Invalid date")
-    _flag(q_blank, "Billed Quantity", "Missing number")
-    _flag(q_inv, "Billed Quantity", "Invalid number")
+    _flag(q_blank, "Invoiced Quantity", "Missing number")
+    _flag(q_inv, "Invoiced Quantity", "Invalid number")
     _flag(v_blank, "Item Value", "Missing number")
     _flag(v_inv, "Item Value", "Invalid number")
 
