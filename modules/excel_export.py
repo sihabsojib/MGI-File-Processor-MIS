@@ -33,7 +33,7 @@ MAX_COLS = 16_384
 DATE_COLUMNS = {"primary": "Document Date", "delivery": "Billing Date"}
 NUMERIC_COLUMNS = {
     "primary": ["(Sum of) Order quantity", "(Sum of) Net Value"],
-    "delivery": ["Billed Quantity", "Item Value"],
+    "delivery": ["Invoiced Quantity", "Item Value"],
 }
 _MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
